@@ -1,0 +1,662 @@
+/* Importando as novas fontes do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Montserrat:wght@400;700&display=swap');
+
+/* Cores do novo tema: */
+/* Vermelho Escuro Fundo: #8B0000 */
+/* Vermelho Escuro Texto: #B22222 */
+/* Branco: #FFFFFF (Para texto secundário e bordas de texto) */
+/* Amarelo: #FFD700 (Dourado, para detalhes e elementos que se destacam) */
+
+
+/* Reset básico e configurações globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif; /* Fonte padrão para textos comuns */
+    background-color: #8B0000; /* Vermelho escuro para o fundo */
+    color: #F8F8F8; /* Cor do texto levemente off-white para contraste geral */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    background-color: #FFD700; /* Fundo amarelo para simular a onda superior */
+    width: 100%;
+    padding: 20px 0;
+    border-radius: 0 0 50% 50% / 0 0 20% 20%; /* Curvatura na parte inferior */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+header::before { /* Onda inferior na parte superior */
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #8B0000; /* Cor do fundo do corpo para a onda */
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    z-index: -1;
+}
+
+h1 {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 5rem;
+    color: #B22222; /* Vermelho escuro para o título "BATATA FRITA" */
+    /* Sombra para simular borda branca */
+    text-shadow:
+        -2px -2px 0 #FFFFFF,
+        2px -2px 0 #FFFFFF,
+        -2px 2px 0 #FFFFFF,
+        2px 2px 0 #FFFFFF,
+        4px 4px 6px rgba(0, 0, 0, 0.8); /* Sombra adicional para profundidade */
+    line-height: 0.9;
+}
+
+h2 { /* Estilo para o "NA HORA" */
+    font-family: 'Bungee Shade', cursive;
+    font-size: 2.5rem;
+    color: #B22222; /* Vermelho escuro para o "NA HORA" */
+    /* Sombra para simular borda branca */
+    text-shadow:
+        -1px -1px 0 #FFFFFF,
+        1px -1px 0 #FFFFFF,
+        -1px 1px 0 #FFFFFF,
+        1px 1px 0 #FFFFFF,
+        3px 3px 5px rgba(0, 0, 0, 0.7); /* Sombra adicional para profundidade */
+    margin-top: 10px;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.card {
+    background-color: #660000; /* Um vermelho escuro ligeiramente diferente para os cards */
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    color: #F8F8F8; /* Cor do texto dentro do card */
+}
+
+.card h2 {
+    font-family: 'Bungee Shade', cursive; /* Mantém a fonte */
+    color: #DAA520; /* Cor alterada para um amarelo mais escuro (Goldenrod) */
+    font-size: 2.5rem; /* Mantém o tamanho */
+    margin-bottom: 20px;
+    text-align: center;
+    /* Aplica a sombra para simular borda branca */
+    text-shadow:
+        -1px -1px 0 #FFFFFF,
+        1px -1px 0 #FFFFFF,
+        -1px 1px 0 #FFFFFF,
+        1px 1px 0 #FFFFFF,
+        3px 3px 5px rgba(0, 0, 0, 0.7); /* Sombra adicional para profundidade */
+}
+
+/* NOVO ESTILO PARA A INSTRUÇÃO DO CARDÁPIO */
+.menu-instruction {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #FFD700; /* Use amarelo/dourado para visibilidade */
+    font-weight: bold;
+    margin: -10px 0 20px 0; /* Ajusta a margem para posicionar bem */
+    padding: 10px 15px;
+    background-color: #A52A2A; /* Um tom de vermelho mais claro para o fundo */
+    border-radius: 8px;
+    border: 1px solid #FFD700;
+}
+
+
+.card h3 {
+    font-family: 'Montserrat', sans-serif;
+    color: #FFD700; /* Amarelo para os subtítulos dos cards */
+    font-size: 1.8rem;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 5px;
+}
+
+/* Estilo do Cardápio - Novo Layout */
+#menu-content-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.1rem;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.3); /* Linha divisória mais clara */
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.item-info .name {
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.item-info .price {
+    font-weight: bold;
+    color: #FFD700; /* Preço em amarelo */
+    font-size: 0.9rem;
+}
+
+.item-quantity-control {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.special-note {
+    font-size: 0.9rem;
+    color: #FFD700;
+    font-weight: bold;
+}
+
+.menu-quantity-btn {
+    background-color: #FFD700; /* Amarelo/Dourado */
+    color: #8B0000; /* Vermelho escuro */
+    border: none;
+    padding: 5px 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 30px;
+    height: 30px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-quantity-btn:hover {
+    background-color: #E6C200;
+}
+
+.menu-quantity-input {
+    width: 40px;
+    height: 30px;
+    text-align: center;
+    font-size: 1rem;
+    border: 1px solid #FFD700; /* Borda amarela */
+    background-color: #F8F8F8; /* Fundo branco/claro */
+    color: #8B0000; /* Texto vermelho escuro */
+    -moz-appearance: textfield; 
+    appearance: none;
+    font-weight: bold;
+    padding: 0;
+}
+
+.menu-quantity-input::-webkit-outer-spin-button,
+.menu-quantity-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Estilo do Novo Botão "Adicionar Pedido" */
+#add-order-menu-btn {
+    display: block;
+    width: 80%; /* Ocupa uma boa largura */
+    max-width: 300px;
+    margin: 30px auto 20px auto; /* Centraliza e adiciona margem */
+    padding: 15px 20px;
+    
+    background-color: #FFD700; /* Amarelo/Dourado */
+    color: #8B0000; /* Vermelho escuro */
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: all 0.2s ease;
+}
+
+#add-order-menu-btn:hover {
+    background-color: #B22222; /* Vermelho escuro no hover */
+    color: #FFD700; /* Amarelo/Dourado no hover */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6);
+    transform: translateY(-2px);
+}
+
+
+/* Outros estilos do cardápio */
+#menu-doces p {
+    margin-top: 20px;
+    font-size: 1.1rem;
+}
+
+#menu-doces p strong {
+    color: #FFD700; /* Destaque em amarelo */
+}
+
+
+/* Ícone de Delivery */
+#delivery-icon {
+    bottom: 20px; 
+    left: 20px; 
+    width: 80px;
+    height: 80px; 
+    background-color: #FFD700; 
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    border: 3px solid #FFFFFF; 
+    overflow: hidden; 
+}
+
+#delivery-icon img {
+    width: 120%; 
+    height: 120%; 
+    object-fit: contain; 
+    object-position: center; 
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3)); 
+}
+
+
+/* --- ESTILOS DA GALERIA DE IMAGENS (SLIDER) --- */
+.slider-container {
+    width: 100%;
+    max-width: 95vw;
+    margin: 0 auto 30px auto;
+    overflow: hidden;
+    position: relative;
+    background-color: #FFD700; 
+    padding: 10px 0;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.slider-track {
+    display: flex;
+    animation: scroll 90s linear infinite;
+    gap: 15px;
+    width: fit-content;
+}
+
+.slider-container:hover .slider-track {
+    animation-play-state: paused;
+}
+
+.slider-track img {
+    height: 220px;
+    width: auto;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    border: 3px solid #FFFFFF; 
+}
+
+@keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 28 * 15px / 2)); }
+}
+
+
+/* ===== NOVOS ESTILOS PARA O CHAT SIMULADO ===== */
+#chat-container {
+    border: 2px solid #FFFFFF; 
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+    overflow: hidden;
+    background-color: #440000; 
+}
+
+#chat-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: #F8F8F8;
+}
+
+.chat-message {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 75%;
+    line-height: 1.4;
+}
+
+.chat-message.bot {
+    background-color: #A52A2A; 
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-message.user {
+    background-color: #FFD700; 
+    color: #8B0000; 
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+#chat-input-container {
+    display: flex;
+    border-top: 2px solid #FFFFFF; 
+    padding: 10px;
+    width: 100%;
+    background-color: #440000;
+}
+
+#user-input {
+    flex-grow: 1;
+    border: none;
+    padding: 10px;
+    font-size: 1rem;
+    background-color: transparent;
+    min-width: 0;
+    color: #F8F8F8;
+}
+
+#user-input::placeholder {
+    color: rgba(248, 248, 248, 0.6); 
+}
+
+#user-input:focus {
+    outline: none;
+}
+
+#send-btn {
+    background-color: #FFD700; 
+    color: #8B0000; 
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+}
+
+#send-btn:hover {
+    background-color: #E6C200;
+}
+
+#quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 10px 10px 10px;
+    border-top: 1px solid #FFFFFF; 
+    background-color: #440000;
+}
+
+.quick-reply-btn {
+    background-color: #A52A2A; 
+    border: 1px solid #FFFFFF; 
+    color: #FFFFFF; 
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.quick-reply-btn:hover {
+    background-color: #FFFFFF; 
+    color: #8B0000; 
+}
+
+#confirm-order-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+    background-color: #25D366; 
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#confirm-order-btn:hover {
+    background-color: #1EBE57;
+}
+
+#confirm-order-btn img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Classe para esconder/mostrar elementos */
+.hidden {
+    display: none !important;
+}
+
+/* New styles for footer info */
+.footer-info {
+    margin-top: 40px;
+    text-align: center;
+    padding: 20px;
+    color: #F8F8F8;
+    background-color: #660000;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 600px;
+}
+
+.footer-info p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.saiba-mais-btn {
+    background-color: #B22222; 
+    color: #FFFFFF; 
+    border: 2px solid #FFD700; 
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.7); 
+    text-decoration: none; 
+}
+
+.saiba-mais-btn:hover {
+    background-color: #FFD700; 
+    color: #B22222; 
+    box-shadow: 0 0 20px rgba(255, 215, 0, 1);
+}
+
+
+/* Media Queries for responsiveness */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 4rem;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 2rem;
+    }
+
+    .menu-instruction {
+        font-size: 1rem;
+    }
+
+    .menu-item {
+        font-size: 1rem;
+    }
+
+    .slider-track img {
+        height: 180px;
+    }
+
+    #delivery-icon {
+        width: 70px;
+        height: 70px;
+    }
+
+    #delivery-icon img {
+        width: 120%; 
+        height: 120%;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 3rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    main {
+        gap: 20px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 1.8rem;
+    }
+
+    .menu-instruction {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+
+    .menu-item {
+        font-size: 0.9rem;
+        padding: 10px 0;
+    }
+    
+    .item-info .price {
+        font-size: 0.8rem;
+    }
+
+    .menu-quantity-btn {
+        width: 25px;
+        height: 25px;
+        font-size: 0.9rem;
+        padding: 4px 8px;
+    }
+    
+    .menu-quantity-input {
+        width: 30px;
+        height: 25px;
+        font-size: 0.9rem;
+    }
+    
+    #add-order-menu-btn {
+        font-size: 1.1rem;
+        padding: 12px 15px;
+    }
+
+    #delivery-icon {
+        width: 60px;
+        height: 60px;
+        bottom: 10px;
+        left: 10px;
+    }
+
+    #delivery-icon img {
+        width: 120%; 
+        height: 120%;
+    }
+
+    .slider-track img {
+        height: 150px;
+    }
+
+    #chat-messages {
+        padding: 15px;
+    }
+
+    .chat-message {
+        font-size: 0.9rem;
+    }
+
+    #user-input {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    #send-btn {
+        padding: 0 15px;
+    }
+
+    .quick-reply-btn {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    #confirm-order-btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}
+
+/* --- ESTILOS DE QUANTIDADE (ANTIGOS E NOVOS) --- */
+
+/* Escondendo o container antigo, pois a seleção agora é feita no menu */
+.quantity-control-container {
+    display: none; 
+}
+
+/* Certifique-se de que o input de texto padrão esteja escondido quando o controle de quantidade for exibido */
+.chat-message.bot .hidden {
+    display: none !important;
+}

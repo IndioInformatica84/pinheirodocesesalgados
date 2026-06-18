@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5845970692343669"
+     crossorigin="anonymous"></script>
+    <link class="favicon" rel="icon" href="favi.png" type="image/x-icon">
+    <link rel="shortcut icon" href="favi.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinheiro Doces e Salgados</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Ajustes Globais de Responsividade */
+        body {
+            overflow-x: hidden;
+        }
+
+        header img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Mantém o fluxo vertical (um abaixo do outro) em qualquer tamanho de tela */
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 15px;
+            max-width: 800px; /* Reduzido para ficar mais elegante centralizado no desktop */
+            margin: 0 auto;
+        }
+
+        /* Títulos de Categorias do Cardápio */
+        .categoria-titulo {
+            font-family: 'Montserrat', sans-serif;
+            color: #ffcc00 !important;
+            font-size: 1.3rem;
+            margin: 25px 0 10px 0;
+            border-bottom: 2px solid #ffcc00;
+            padding-bottom: 5px;
+            text-align: left;
+        }
+
+        /* Estrutura de itens do Cardápio adaptável */
+        .item-cardapio-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+            text-align: left;
+            gap: 10px;
+        }
+        .item-info-custom {
+            display: flex;
+            flex-direction: column;
+            padding-right: 5px;
+            flex: 1;
+        }
+        .item-nome-custom {
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .item-preco-custom {
+            color: #ffcc00;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        /* Controles de quantidade (+ e -) */
+        .controles-custom {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 32px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+        .btn-custom-menos, .btn-custom-mais {
+            background: #ffcc00;
+            border: none;
+            width: 32px;
+            height: 100%;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .btn-custom-menos:hover, .btn-custom-mais:hover {
+            background: #e6b800;
+        }
+        .qtd-custom-numero {
+            background: #ffffff;
+            color: #000000;
+            width: 32px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Personalização do Chat com o Tema */
+        .mensagem-sistema {
+            background: rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+            border-left: 4px solid #ffcc00 !important;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.5;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .mensagem-usuario {
+            background: #ffcc00 !important;
+            color: #000000 !important;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            text-align: right;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-left: auto;
+            max-width: 85%;
+            width: fit-content;
+            font-size: 0.95rem;
+        }
+
+        /* Botão Elegante de Localização Dinâmico */
+        .btn-localizacao-custom {
+            background: #ffcc00;
+            color: #000000;
+            border: none;
+            padding: 10px 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+            max-width: 100%;
+        }
+
+        #quick-replies {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* Modal customizado de alerta com o tema do site */
+        .modal-tema-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85); /* Fundo escurecido */
+            display: flex; justify-content: center; align-items: center;
+            z-index: 10000; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 15px;
+        }
+        .modal-tema-overlay.active {
+            opacity: 1; pointer-events: auto;
+        }
+        .modal-tema-box {
+            background: #5c0d0d; /* Fundo Vinho */
+            border: 3px solid #ffcc00; /* Borda Dourada */
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 100%;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+            font-family: 'Montserrat', sans-serif;
+        }
+        .modal-tema-box h3 {
+            color: #ffcc00 !important; /* Título Dourado */
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .modal-tema-box p {
+            color: #ffffff !important; /* Texto do Alerta Branco */
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .modal-tema-btn {
+            background: #ffcc00 !important; /* Botão Dourado */
+            color: #000000 !important; /* Letra Preta */
+            border: none;
+            padding: 10px 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: background 0.2s, transform 0.1s;
+        }
+        .modal-tema-btn:hover {
+            background: #e6b800 !important;
+        }
+        .modal-tema-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Botão de Áudio - Sobe junto com o site ao rolar */
+        .btn-audio-superior {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 9999;
+            background: rgba(92, 13, 13, 0.85);
+            color: #ffcc00;
+            border: 2px solid #ffcc00;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+        }
+
+        /* Ajustes pontuais visuais apenas para telas maiores */
+        @media (min-width: 768px) {
+            .categoria-titulo {
+                font-size: 1.4rem;
+            }
+            .item-nome-custom {
+                font-size: 1rem;
+            }
+            .btn-audio-superior {
+                font-size: 0.85rem;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="btn-toggle-audio" class="btn-audio-superior">
+        <span>🔇</span> Som Desativado
+    </button>
+
+    <header id="topo-site">
+        <img src="logo Pinheiro Doces e Salgados.png" alt="Logo Pinheiro Doces e Salgados" style="width: 150px; margin-bottom: 15px;">
+        <h1>Pinheiro Doces e Salgados</h1>
+    </header>
+
+    <section class="slider-container">
+        <div class="slider-track">
+            <img src="item (2).jpeg" alt="Caixa com brigadeiros e docinhos variados">
+            <img src="item (3).jpeg" alt="Bolo de limão com cobertura e raspas">
+            <img src="item (4).jpeg" alt="Pudim e bolo branco com flores azuis">
+            <img src="item (5).jpg" alt="Bolo branco com confeitos de coração">
+            <img src="item (6).jpg" alt="Bolo de aniversário azul e branco com vela de 25 anos">
+            <img src="item (7).jpeg" alt="Bolo rosa com número 82 em dourado">
+            <img src="item (8).jpeg" alt="Bolo branco com decoração em degradê azul">
+            <img src="item (9).jpeg" alt="Bolo branco com detalhes em azul e dourado">
+            <img src="item (10).jpeg" alt="Bolo de natal vermelho com árvore verde">
+            <img src="item (11).jpeg" alt="Bolo temático Harry Potter">
+            <img src="item (12).jpeg" alt="Bolo temático do time do Remo com cupcakes">
+            <img src="item (13).jpeg" alt="Docinhos finos para casamento">
+            <img src="item (14).jpeg" alt="Bolo com borboletas coloridas">
+            <img src="item (15).jpeg" alt="Bolo temático Princesas Disney">
+            <img src="item (16).jpeg" alt="Bolo temático do Flamengo com salgados">
+            <img src="item (17).jpeg" alt="Bolo 'De repente 50' com borboletas">
+            <img src="item (18).jpeg" alt="Bolo de casamento com topo de noivos">
+            <img src="item (19).jpeg" alt="Bolo vulcão de paçoca">
+            <img src="item (20).jpeg" alt="Bolo temático 'Super Pai'">
+            <img src="item (21).jpeg" alt="Bolo temático do Flamengo 'Enzo 11 anos'">
+            <img src="item (23).jpeg" alt="Bolo dourado e vermelho com rosas">
+            <img src="item (24).jpeg" alt="Bolo temático de academia/fitness">
+            
+            <img src="item (2).jpeg" alt="Caixa com brigadeiros e docinhos variados">
+            <img src="item (3).jpeg" alt="Bolo de limão com cobertura e raspas">
+            <img src="item (4).jpeg" alt="Pudim e bolo branco com flores azuis">
+            <img src="item (5).jpg" alt="Bolo branco com confeitos de coração">
+            <img src="item (6).jpg" alt="Bolo de aniversário azul e branco com vela de 25 anos">
+            <img src="item (7).jpeg" alt="Bolo rosa com número 82 em dourado">
+            <img src="item (8).jpeg" alt="Bolo branco com decoração em degradê azul">
+            <img src="item (9).jpeg" alt="Bolo branco com detalhes em azul e dourado">
+            <img src="item (10).jpeg" alt="Bolo de natal vermelho com árvore verde">
+            <img src="item (11).jpeg" alt="Bolo temático Harry Potter">
+            <img src="item (12).jpeg" alt="Bolo temático do time do Remo com cupcakes">
+            <img src="item (13).jpeg" alt="Docinhos finos para casamento">
+            <img src="item (14).jpeg" alt="Bolo com borboletas coloridas">
+            <img src="item (15).jpeg" alt="Bolo temático Princesas Disney">
+            <img src="item (16).jpeg" alt="Bolo temático do Flamengo com salgados">
+            <img src="item (17).jpeg" alt="Bolo 'De repente 50' com borboletas">
+            <img src="item (18).jpeg" alt="Bolo de casamento com topo de noivos">
+            <img src="item (19).jpeg" alt="Bolo vulcão de paçoca">
+            <img src="item (20).jpeg" alt="Bolo temático 'Super Pai'">
+            <img src="item (21).jpeg" alt="Bolo temático do Flamengo 'Enzo 11 anos'">
+            <img src="item (23).jpeg" alt="Bolo dourado e vermelho com rosas">
+            <img src="item (24).jpeg" alt="Bolo temático de academia/fitness">
+        </div>
+    </section>
+
+    <main>
+        <section id="menu-doces" class="card">
+            <h2>Nosso Cardápio</h2>
+            <p class="menu-instruction">Use os botões <strong>+</strong> e <strong>-</strong> no cardápio acima para montar seu pedido. Quando terminar, clique em <strong>"Adicionar Pedido"</strong>.</p>
+            
+            <div id="menu-content-container"></div>
+            
+            <button id="add-order-menu-btn">Adicionar Pedido</button>
+
+            <p><strong>Horário de funcionamento e entregas:</strong> segunda a sexta (16:00) às (21:00), finais de semana (17:00) às (21:00)</p>
+            <p><strong>Aceitamos todos os cartões: crédito, débito, Pix</strong></p>
+            <p><strong>Pinheiro Doces e Salgados Agradece a sua preferência!!!</strong></p>
+            
+            <div id="ancora-fim-cardapio"></div>
+        </section>
+
+        <section id="chat-section" class="card">
+            <h2>Faça o seu Pedido!</h2>
+            <div id="chat-container">
+                <div id="chat-messages"></div>
+                <div id="chat-input-container">
+                    <input type="text" id="user-input" placeholder="Digite sua resposta...">
+                    <button id="send-btn">Enviar</button>
+                </div>
+                <div id="quick-replies"></div>
+            </div>
+             <button id="confirm-order-btn" class="hidden">
+                <img src="zap.png" alt="WhatsApp Icon">
+                Confirmar e Enviar Pedido
+            </button>
+        </section>
+    </main>
+
+    <div id="modal-alerta" class="modal-tema-overlay">
+        <div class="modal-tema-box">
+            <h3 id="modal-titulo">Pedido Recebido!</h3>
+            <p id="modal-mensagem"></p>
+            <button class="modal-tema-btn" onclick="fecharModalTema()">OK</button>
+        </div>
+    </div>
+
+    <div id="delivery-icon">
+        <img src="logo delivery.png" alt="Ícone de entrega delivery">
+    </div>
+
+    <audio id="background-music" src="radio.mp3" loop></audio>
+
+    <div class="footer-info">
+        <p>Este site foi criado por Indio Informática</p>
+        <a href="https://indioinformaticabr.netlify.app/" target="_blank" class="saiba-mais-btn">Saiba mais</a>
+    </div>
+
+    <script>
+        const URL_PLANILHA = "https://script.google.com/macros/s/AKfycbzw89vzmIn1KlCCOyH9o6-QLs7e6ptdYkaSq3hKW56SFZu69HxoJVYYEKmVbwoRkhoNGg/exec"; 
+
+        const produtosDoCardapio = [
+            // --- PORÇÕES DE BATATA FRITA ---
+            { id: 1, nome: "Batata tradicional porção média", preco: 10.00, category: "Batatas" },
+            { id: 2, nome: "Porção tradicional grande (acompanha molho rosé, queijo ralado + mussarela)", preco: 20.00, category: "Batatas" },
+            { id: 3, nome: "Batata c/queijo Porção média", preco: 15.00, category: "Batatas" },
+            { id: 4, nome: "Batata c/queijo Porção grande (acompanha queijo, molho rosé + mussarela)", preco: 20.00, category: "Batatas" },
+            { id: 5, nome: "Combo: Batata c/queijo mussarela + 5 coxinhas pequena porção média (acompanha molho rosé, queijo ralado + mussarela)", preco: 20.00, category: "Batatas" },
+            { id: 6, nome: "Combo: Batata c/queijo mussarela + 5 coxinhas pequena porção Grande (acompanha molho rosé, queijo ralado + mussarela)", preco: 25.00, category: "Batatas" },
+            { id: 7, nome: "Batata com calabresa Porção média (acompanha molho rosé, queijo ralado + mussarela)", preco: 15.00, category: "Batatas" },
+            { id: 8, nome: "Batata com calabresa Porção grande (acompanha molho rosé, queijo ralado + mussarela)", preco: 20.00, category: "Batatas" },
+            { id: 9, nome: "Batata com calabresa + 5 coxinhas pequena porção média (acompanha molho rosé e queijo ralado + mussarela)", preco: 20.00, category: "Batatas" },
+            { id: 10, nome: "Batata com calabresa + 5 coxinhas pequena porção Grande (acompanha molho rosé e queijo ralado + mussarela)", preco: 25.00, category: "Batatas" },
+            { id: 11, nome: "Batata com beicom porção média (acompanha molho rosé, queijo ralado + mussarela)", preco: 15.00, category: "Batatas" },
+            { id: 12, nome: "Batata com beicom porção grande (acompanha molho rosé, queijo ralado + mussarela)", preco: 20.00, category: "Batatas" },
+            { id: 13, nome: "Porção media + 5 coxinhas pequena (acompanha molho rose, queijo ralado + mussarela ralado)", preco: 20.00, category: "Batatas" },
+            { id: 14, nome: "Porção Grande + 5 coxinhas (acompanha molho rose, queijo ralado + mussarela ralado)", preco: 25.00, category: "Batatas" },
+            { id: 15, nome: "Porção Média com charque (acompanha molho rose, queijo ralado e mussarela)", preco: 20.00, category: "Batatas" },
+            { id: 16, nome: "Porção Grande com charque (acompanha molho rose, queijo ralado e mussarela)", preco: 30.00, category: "Batatas" },
+            { id: 17, nome: "Combo: Porção Grande de batata com charque, queijo, calabresa, beicom (acompanha molho rosé + queijo ralado e queijo mussarela)", preco: 40.00, category: "Batatas" },
+            { id: 18, nome: "Combo: Batata com charque, queijo, beicom e calabresa + 1 refrigerante 350ml + 5 coxinha pequena (acompanha o molho rosé)", preco: 50.00, category: "Batatas" },
+            
+            // --- BEBIDAS E SUCOS ---
+            { id: 19, nome: "Suco 200ml goiaba", preco: 2.00, category: "Bebidas" },
+            { id: 20, nome: "Suco 200ml maracujá", preco: 2.00, category: "Bebidas" },
+            { id: 21, nome: "Refrigerante lata 350ml Guaraná", preco: 6.00, category: "Bebidas" },
+            { id: 22, nome: "Refrigerante lata 350ml Fanta laranja", preco: 6.00, category: "Bebidas" },
+            
+            // --- SALGADOS ---
+            { id: 23, nome: "Coxinha pequena (Sabores: carne, frango ou qijo/presunto) *Mínimo 10 un.", preco: 1.00, category: "Salgados" },
+            { id: 24, nome: "Salgado médio (Sabores: carne, frango ou qijo/presunto) *Mínimo 5 un.", preco: 2.00, category: "Salgados" },
+            { id: 25, nome: "Enrolado (Sabores: carne, frango ou qijo/presunto) *Mínimo 5 un.", preco: 2.00, category: "Salgados" },
+            { id: 26, nome: "Cento de salgados para festas (Consultar sabores via Chat/Zap)", preco: 100.00, category: "Salgados" }
+        ];
+
+        let quantidadesCardapio = {}; 
+        let carrinhoFinal = [];
+        let nomeCliente = "";
+        let whatsappCliente = "";
+        let enderecoEntrega = "";
+        let formaPagamento = "";
+        let passoChat = 0; 
+        let voltarAoInicioAposFecharModal = false;
+
+        // --- GESTÃO DO SISTEMA DE ÁUDIO COM ATIVAÇÃO HÍBRIDA ---
+        const audio = document.getElementById('background-music');
+        const btnAudio = document.getElementById('btn-toggle-audio');
+        let audioAtivado = false;
+
+        function ativarAudioGeral() {
+            if (!audioAtivado) {
+                audioAtivado = true;
+                audio.muted = false; 
+                audio.play()
+                .then(() => {
+                    btnAudio.innerHTML = "<span>🔊</span> Tocando...";
+                })
+                .catch(err => {
+                    console.log("Aguardando interação manual direta do botão.", err);
+                    audioAtivado = false; 
+                });
+                
+                window.removeEventListener('scroll', ativarAudioGeral);
+                window.removeEventListener('touchstart', ativarAudioGeral);
+                window.removeEventListener('click', ativarAudioGeral);
+            }
+        }
+
+        window.addEventListener('scroll', ativarAudioGeral);
+        window.addEventListener('touchstart', ativarAudioGeral, { passive: true });
+        window.addEventListener('click', ativarAudioGeral);
+
+        btnAudio.addEventListener('click', function(e) {
+            e.stopPropagation(); 
+            if (audio.paused) {
+                audio.muted = false;
+                audio.play();
+                btnAudio.innerHTML = "<span>🔊</span> Tocando...";
+                audioAtivado = true;
+            } else {
+                audio.pause();
+                btnAudio.innerHTML = "<span>🔇</span> Silenciado";
+            }
+        });
+
+        function renderizarCardapio() {
+            const container = document.getElementById('menu-content-container');
+            if (!container) return;
+            container.innerHTML = "";
+
+            const categorias = {
+                "Batatas": "Porções de batata frita na hora",
+                "Bebidas": "🥤 Bebidas e Sucos",
+                "Salgados": "🥐 Salgados (Sabores: Carne, Frango e Queijo com Presunto)"
+            };
+
+            for (let chave in categorias) {
+                const tituloCategoria = document.createElement('h3');
+                tituloCategoria.className = "categoria-titulo";
+                tituloCategoria.innerText = categorias[chave];
+                container.appendChild(tituloCategoria);
+
+                produtosDoCardapio.filter(p => p.category === chave).forEach(prod => {
+                    quantidadesCardapio[prod.id] = 0;
+
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'item-cardapio-custom'; 
+                    
+                    itemDiv.innerHTML = `
+                        <div class="item-info-custom">
+                            <span class="item-nome-custom">${prod.nome}</span>
+                            <span class="item-preco-custom">R$ ${prod.preco.toFixed(2).replace('.', ',')}</span>
+                        </div>
+                        <div class="controles-custom">
+                            <button type="button" class="btn-custom-menos" onclick="alterarQtd(${prod.id}, -1)">-</button>
+                            <span id="qtd-${prod.id}" class="qtd-custom-numero">0</span>
+                            <button type="button" class="btn-custom-mais" onclick="alterarQtd(${prod.id}, 1)">+</button>
+                        </div>
+                    `;
+                    container.appendChild(itemDiv);
+                });
+            }
+        }
+
+        window.alterarQtd = function(id, modificador) {
+            let novaQtd = (quantidadesCardapio[id] || 0) + modificador;
+            if (novaQtd >= 0) {
+                quantidadesCardapio[id] = novaQtd;
+                const elementoQtd = document.getElementById(`qtd-${id}`);
+                if (elementoQtd) elementoQtd.innerText = novaQtd;
+            }
+        };
+
+        document.getElementById('add-order-menu-btn').addEventListener('click', function() {
+            carrinhoFinal = [];
+            let textoMensagem = "✨ <b>Seus itens selecionados:</b><br>";
+            let total = 0;
+
+            produtosDoCardapio.forEach(prod => {
+                let qtd = quantidadesCardapio[prod.id] || 0;
+                if (qtd > 0) {
+                    carrinhoFinal.push({ nome: prod.nome, qtd: qtd, preco: prod.preco });
+                    textoMensagem += `• ${qtd}x ${prod.nome} (R$ ${(prod.preco * qtd).toFixed(2).replace('.', ',')})<br>`;
+                    total += prod.preco * qtd;
+                }
+            });
+
+            if (carrinhoFinal.length === 0) {
+                mostrarModalTema("Ops!", "Por favor, escolha pelo menos um item delicioso do menu antes de continuar.", false);
+                return;
+            }
+
+            textoMensagem += `<br>💰 <b>Valor Total:</b> R$ ${total.toFixed(2).replace('.', ',')}`;
+            
+            document.getElementById('chat-messages').innerHTML = "";
+            
+            adicionarMensagemChat("sistema", "🎉 Excelente escolha! Confirmamos os seguintes itens no seu carrinho:");
+            adicionarMensagemChat("sistema", textoMensagem);
+            adicionarMensagemChat("sistema", "💬 Para iniciarmos o registro do seu pedido, por favor, digite o seu <b>Nome Completo</b>:");
+            
+            passoChat = 1; 
+            document.getElementById('confirm-order-btn').classList.add('hidden');
+            limparRespostasRapidas();
+
+            // Rola precisamente para o final do cardápio, onde a conversa se inicia!
+            const ancoraFimCardapio = document.getElementById('ancora-fim-cardapio');
+            if (ancoraFimCardapio) {
+                ancoraFimCardapio.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }
+            
+            setTimeout(() => {
+                document.getElementById('user-input').focus();
+            }, 800);
+        });
+
+        function adicionarMensagemChat(remetente, texto) {
+            const boxMensagens = document.getElementById('chat-messages');
+            if (!boxMensagens) return;
+            
+            const msgDiv = document.createElement('div');
+            msgDiv.className = "mensagem-" + remetente; 
+            msgDiv.innerHTML = `<strong>${remetente === "sistema" ? "Atendente" : "Você"}:</strong> ${texto}`;
+            boxMensagens.appendChild(msgDiv);
+            boxMensagens.scrollTop = boxMensagens.scrollHeight;
+        }
+
+        function limparRespostasRapidas() {
+            document.getElementById('quick-replies').innerHTML = "";
+        }
+
+        function mostrarBotaoLocalizacao() {
+            const containerReplies = document.getElementById('quick-replies');
+            containerReplies.innerHTML = ""; 
+
+            const btnLoc = document.createElement('button');
+            btnLoc.className = "btn-localizacao-custom";
+            btnLoc.innerHTML = "📍 Enviar Minha Localização Atual";
+            btnLoc.onclick = capturarGeolocalizacao;
+            containerReplies.appendChild(btnLoc);
+        }
+
+        function capturarGeolocalizacao() {
+            if (!navigator.geolocation) {
+                mostrarModalTema("Navegador sem Suporte", "A geolocalização não é suportada pelo seu navegador atual.", false);
+                return;
+            }
+
+            const btnLoc = document.querySelector('.btn-localizacao-custom');
+            if (btnLoc) {
+                btnLoc.disabled = true;
+                btnLoc.innerText = "⏳ Obtendo coordenadas...";
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                (posicao) => {
+                    const lat = posicao.coords.latitude;
+                    const lon = posicao.coords.longitude;
+                    const linkGoogleMaps = `https://www.google.com/maps?q=${lat},${lon}`;
+                    
+                    limparRespostasRapidas();
+                    
+                    adicionarMensagemChat("usuario", "📍 Enviei minha localização atual via GPS");
+                    enderecoEntrega = linkGoogleMaps;
+                    
+                    adicionarMensagemChat("sistema", "💳 Localização recebida com sucesso! E para finalizarmos: **Qual será a forma de pagamento?** (Aceitamos Pix, Cartão de Crédito/Débito ou Dinheiro - informe se precisa de troco)");
+                    passoChat = 4;
+                    document.getElementById('user-input').focus();
+                },
+                (erro) => {
+                    console.error(erro);
+                    if (btnLoc) {
+                        btnLoc.disabled = false;
+                        btnLoc.innerHTML = "📍 Tentar Novamente";
+                    }
+                    mostrarModalTema(
+                        "Acesso Negado", 
+                        "Não conseguimos acessar seu GPS. Por favor, certifique-se de que as permissões de localização do navegador estão ativas ou digite o seu endereço manualmente no chat.", 
+                        false
+                    );
+                },
+                { enableHighAccuracy: true, timeout: 10000 }
+            );
+        }
+
+        document.getElementById('send-btn').addEventListener('click', processarEntradaUsuario);
+        document.getElementById('user-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') processarEntradaUsuario();
+        });
+
+        function processarEntradaUsuario() {
+            const input = document.getElementById('user-input');
+            const valor = input.value.trim();
+            if (!valor) return;
+
+            adicionarMensagemChat("usuario", valor);
+            input.value = "";
+
+            if (passoChat === 1) {
+                nomeCliente = valor;
+                adicionarMensagemChat("sistema", `Prazer em te conhecer, ${nomeCliente}! ❤️`);
+                adicionarMensagemChat("sistema", "📱 Agora, por favor, informe o seu **número de WhatsApp** com o DDD (ex: 91 9xxxx-xxxx):");
+                passoChat = 2;
+            } 
+            else if (passoChat === 2) {
+                whatsappCliente = valor;
+                adicionarMensagemChat("sistema", "📍 Perfeito! Agora nos diga: **Qual o endereço completo para a entrega?** (Se preferir, clique no botão abaixo para nos enviar sua localização aproximada via GPS)");
+                mostrarBotaoLocalizacao();
+                passoChat = 3;
+            }
+            else if (passoChat === 3) {
+                enderecoEntrega = valor;
+                limparRespostasRapidas();
+                adicionarMensagemChat("sistema", "💳 Tudo anotado! E para finalizarmos: **Qual será a forma de pagamento?** (Aceitamos Pix, Cartão de Crédito/Débito ou Dinheiro - informe se precisa de troco)");
+                passoChat = 4;
+            }
+            else if (passoChat === 4) {
+                formaPagamento = valor;
+                adicionarMensagemChat("sistema", "✨ Perfeito! Seus dados foram coletados com total segurança.");
+                adicionarMensagemChat("sistema", "Clique no botão dourado abaixo para <b>Confirmar e Enviar</b> o pedido diretamente para os nossos preparadores.");
+                
+                document.getElementById('confirm-order-btn').classList.remove('hidden');
+                passoChat = 5;
+            }
+        }
+
+        function mostrarModalTema(titulo, mensagem, resetarEVoltar) {
+            document.getElementById('modal-titulo').innerText = titulo;
+            document.getElementById('modal-mensagem').innerText = mensagem;
+            voltarAoInicioAposFecharModal = resetarEVoltar;
+            document.getElementById('modal-alerta').classList.add('active');
+        }
+
+        window.fecharModalTema = function() {
+            document.getElementById('modal-alerta').classList.remove('active');
+            
+            if (voltarAoInicioAposFecharModal) {
+                carrinhoFinal = [];
+                passoChat = 0;
+                nomeCliente = "";
+                whatsappCliente = "";
+                enderecoEntrega = "";
+                formaPagamento = "";
+                
+                produtosDoCardapio.forEach(prod => {
+                    quantidadesCardapio[prod.id] = 0;
+                    const elem = document.getElementById(`qtd-${prod.id}`);
+                    if (elem) elem.innerText = "0";
+                });
+
+                document.getElementById('chat-messages').innerHTML = "";
+                document.getElementById('confirm-order-btn').classList.add('hidden');
+                limparRespostasRapidas();
+
+                const topo = document.getElementById('topo-site');
+                if (topo) {
+                    topo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        document.getElementById('confirm-order-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            if (carrinhoFinal.length === 0) {
+                mostrarModalTema("Erro", "O seu carrinho está vazio.", false);
+                return;
+            }
+
+            let detalhesPedidoTexto = "";
+            let totalPedido = 0;
+            carrinhoFinal.forEach(item => {
+                detalhesPedidoTexto += `${item.qtd}x ${item.nome} - R$ ${(item.preco * item.qtd).toFixed(2).replace('.', ',')}\n`;
+                totalPedido += (item.preco * item.qtd);
+            });
+
+            const payload = {
+                nome: nomeCliente || "Cliente do Site",
+                detalhesPedido: `${detalhesPedidoTexto}\n📱 WhatsApp: ${whatsappCliente}\n📍 Endereço/Link GPS: ${enderecoEntrega}\n💳 Pagamento: ${formaPagamento}`,
+                total: totalPedido.toFixed(2).replace('.', ',')
+            };
+
+            const btn = document.getElementById('confirm-order-btn');
+            const layoutOriginalBotao = btn.innerHTML; 
+
+            btn.innerHTML = "Enviando Pedido à Cozinha...";
+            btn.disabled = true;
+
+            fetch(URL_PLANILHA, {
+                method: "POST",
+                mode: "no-cors", 
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                btn.disabled = false;
+                btn.innerHTML = layoutOriginalBotao;
+                mostrarModalTema("Pedido Confirmado! 🎉", `Que maravilha, ${payload.nome}! Seu pedido já foi transmitido à cozinha e está sendo preparado com muito carinho!`, true);
+            })
+            .catch(err => {
+                console.error("Erro de envio:", err);
+                mostrarModalTema("Instabilidade de Sinal", "Ocorreu um pequeno erro ao enviar os dados. Por favor, tente enviar novamente.", false);
+                btn.innerHTML = layoutOriginalBotao; 
+                btn.disabled = false;
+            });
+        });
+
+        window.addEventListener('DOMContentLoaded', renderizarCardapio);
+    </script>
+</body>
+</html>
